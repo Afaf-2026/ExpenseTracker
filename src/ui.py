@@ -28,6 +28,6 @@ class UI:
     def show_expense(self, expense):
         print(expense)
 
-    def show_massage(self, message):
+    def show_message(self, message):
         print(message)  
     
