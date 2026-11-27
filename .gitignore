@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 *.json
 *.csv
+config/app_config.yaml
