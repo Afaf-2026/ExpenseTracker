@@ -12,4 +12,30 @@ class MySQLPersistenceWrapper:
         )
 
     def get_connection(self):
-        return self.pool.get_connection()    
+        return self.pool.get_connection() 
+
+    def add_category(self, name):
+        connection = self.get_connection() 
+        cursor = connection.cursor() 
+
+        sql = "INSERT INTO categories (name) VALUES (%s)"
+        cursor.execute(sql, (name,))
+
+        connection.commit()
+        cursor.close()
+        connection.close()
+
+    def add_expense(self, date, amount, category_id, description):
+        connection = self.get_connection()   
+        cursor = connection.cursor() 
+
+        sql = """
+        INSERT INTO expenses (date, amount, category_id, description)
+        VALUES (%s, %s, %s, %s)
+        """
+        cursor.execute(sql, (date, amount, category_id, description))
+
+        connection.commit()
+        cursor.close()
+        connection.close()
+        
