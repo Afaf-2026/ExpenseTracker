@@ -20,6 +20,12 @@ class UI:
     
     def get_category(self):
         return input("Enter category: ")
+    def get_save_choice(self):
+        print("save expense to:")
+        print("1. File")
+        print("2. Database")
+        print("3. Both")
+        return input("Enter choice: ")
 
     def get_date_range(self):
         start_date = input("Enter start date: ")
