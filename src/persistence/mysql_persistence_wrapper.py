@@ -15,7 +15,7 @@ class MySQLPersistenceWrapper:
         return self.pool.get_connection() 
 
     def add_category(self, name):
-        connection = self.get-connection()
+        connection = self.get_connection()
         cursor = connection.cursor()
 
         sql = "INSERT INTO categories (name) VALUES (%s)"

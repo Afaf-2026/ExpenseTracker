@@ -16,15 +16,37 @@ class ExpenseTracker:
             self.ui.show_menu()
             choice = self.ui.get_choice()
 
-            if choice =="1":
+            if choice == "1":
                 expense = self.ui.get_expense()
-                self.expenses.append(expense)
-                save_expenses(self.expenses)
+                save_choice = self.ui.get_save_choice()
+
+                if save_choice in  ("1", "3"):
+                    self.expenses.append(expense)
+                    save_expenses(self.expenses)
+                    self.ui.show_message("Expense added")
+                if save_choice in ("2", "3"):
+                   category_id  = self.db.get_category_id(expense[2]) 
+
+                   if category_id is None:
+                      self.db.add_category(expense[2])
+                      category_id = self.db.get_category_id(expense[2])
+                db_date = datetime.strptime(
+                    expense[0], "%Y/%m/%d"
+                    ).strftime("%Y-%m-%d") 
+                self.db.add_expense(
+                    db_date,
+                    expense[1],
+                    category_id,
+                    expense[3]
+                )
                 self.ui.show_message("Expense added")
 
             elif choice == "2":
                 for expense  in self.expenses:
                     self.ui.show_expense(expense)
+
+                  
+
 
             elif choice == "3":
                 category = self.ui.get_category()   
