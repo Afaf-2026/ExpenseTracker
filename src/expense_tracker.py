@@ -2,7 +2,7 @@ from datetime import datetime
 from file_manager import save_expenses, load_expenses, export_csv
 from ui import UI
 import yaml
-from persistence.mysql_persistence_wrapper import MySQLPersistencewrapper
+from persistence.mysql_persistence_wrapper import MySQLPersistenceWrapper
 class ExpenseTracker:
     def __init__(self):
         self.expenses = load_expenses()
@@ -10,7 +10,7 @@ class ExpenseTracker:
         with open("config/app_config.yaml") as file:
             config = yaml.safe_load(file)
 
-        self.db = MySQLPersistencewrapper(config)    
+        self.db = MySQLPersistenceWrapper(config)    
     def run(self):
         while True:
             self.ui.show_menu()
