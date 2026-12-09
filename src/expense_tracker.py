@@ -1,11 +1,12 @@
 from datetime import datetime
-from file_manager import save_expenses, load_expenses, export_csv
+from file_manager import FileManager
 from ui import UI
 import yaml
 from persistence.mysql_persistence_wrapper import MySQLPersistenceWrapper
 class ExpenseTracker:
     def __init__(self):
-        self.expenses = load_expenses()
+        self.file_manager = FileManager()
+        self.expenses = self.file_manager.load_expenses()
         self.ui = UI()
         with open("config/app_config.yaml") as file:
             config = yaml.safe_load(file)
@@ -22,7 +23,7 @@ class ExpenseTracker:
 
                 if save_choice in  ("1", "3"):
                     self.expenses.append(expense)
-                    save_expenses(self.expenses)
+                    self.file_manager.save_expenses(self.expenses)
                     self.ui.show_message("Expense added")
                 if save_choice in ("2", "3"):
                    category_id  = self.db.get_category_id(expense[2]) 
@@ -31,7 +32,7 @@ class ExpenseTracker:
                       self.db.add_category(expense[2])
                       category_id = self.db.get_category_id(expense[2])
                 db_date = datetime.strptime(
-                    expense[0], "%Y/%m/%d"
+                    expense[0], "%m/%d/%Y"
                     ).strftime("%Y-%m-%d") 
                 self.db.add_expense(
                     db_date,
@@ -68,7 +69,7 @@ class ExpenseTracker:
                         self.ui.show_expense(expense)
 
             elif choice == "5":
-                export_csv(self.expenses) 
+                self.file_manager.export_csv(self.expenses)
                 self.ui.show_message("Expenses exported to CSV") 
 
             elif choice == "6":
