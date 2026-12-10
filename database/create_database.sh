@@ -7,4 +7,5 @@
    -h 127.0.0.1 \
    -e "
    CREATE DATABASE IF NOT EXISTS expenses;
+   " 
    

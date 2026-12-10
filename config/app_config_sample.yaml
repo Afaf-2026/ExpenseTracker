@@ -1,0 +1,14 @@
+db:
+  connection:
+    host: localhost
+    port: 8889
+    database: expenses
+    user: root
+    password: root
+
+  pool:
+    pool_name: expenses_db_pool
+    pool_sixe: 5
+    pool_reset_session: true 
+    connection_timeout: 5
+    autocommit: false  
