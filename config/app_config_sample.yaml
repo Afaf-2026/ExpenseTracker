@@ -12,3 +12,7 @@ db:
     pool_reset_session: true 
     connection_timeout: 5
     autocommit: false  
+  
+  files:
+    json-filename: expenses.json
+    csv_filename: expenses.csv   

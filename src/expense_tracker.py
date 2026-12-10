@@ -4,14 +4,19 @@ from ui import UI
 import yaml
 from persistence.mysql_persistence_wrapper import MySQLPersistenceWrapper
 class ExpenseTracker:
-    def __init__(self):
-        self.file_manager = FileManager()
-        self.expenses = self.file_manager.load_expenses()
-        self.ui = UI()
-        with open("config/app_config.yaml") as file:
+    def __init__(self, config_filename):
+        with open(config_filename) as file:
             config = yaml.safe_load(file)
 
-        self.db = MySQLPersistenceWrapper(config)    
+        self.file_manager = FileManager(
+            config["files"]["json_filename"],
+            config["files"]["csv_filename"]
+        )
+
+        self.expenses = self.file_manager.load_expenses()
+        self.ui = UI()  
+        self.db = MySQLPersistenceWrapper(config)
+
     def run(self):
         while True:
             self.ui.show_menu()
